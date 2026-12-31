@@ -4,7 +4,12 @@ Agent implementation checklist. Each task ends with
 `CI=true npm run build` passing warning-clean (R9.2). Tasks are ordered
 so the human can verify the font decision first.
 
-- [ ] **T1 — Font A/B scaffolding + toggle (R1)**
+> Status: T1–T6 implemented and built clean. T7 cleanup is split — the
+> font-independent half (consistency sweep, reduced-motion audit,
+> non-regression build) is done; the font-removal half is held for after
+> the owner's Option A/B pick at the T1 visual gate.
+
+- [x] **T1 — Font A/B scaffolding + toggle (R1)**
   - Add `--font-display` token (A: = `--font-primary`; B: display face)
     driven by `html[data-font]`.
   - Add Option B display face to the Google Fonts `@import` in
@@ -17,20 +22,20 @@ so the human can verify the font decision first.
   - **← Human visual gate: pick Option A or B (and, if B, confirm the
     display face).**
 
-- [ ] **T2 — Token tuning for bolder/breathable type (R2, R3)**
+- [x] **T2 — Token tuning for bolder/breathable type (R2, R3)**
   - Nudge `--text-3xl/2xl`, heading weight and leading; strengthen
     `.section__eyebrow`/`.section__title`.
   - Increase section/hero whitespace via existing spacing tokens.
   - _Verify:_ no horizontal overflow at 1000/860/760/480px; build clean.
 
-- [ ] **T3 — Cursor-hover micro-interactions (R5)**
+- [x] **T3 — Cursor-hover micro-interactions (R5)**
   - Add consistent hover/focus motion (nav links, cards, buttons,
     gallery items) with `:focus-visible` parity.
   - Extend reduced-motion blocks to neutralise the new motion.
   - _Verify:_ keyboard focus visible; reduced-motion = instant; build
     clean.
 
-- [ ] **T4 — Glitch system (R6)**
+- [x] **T4 — Glitch system (R6)**
   - Implement the reusable glitch (pseudo-element slices, CSS-var
     tunable intensity/cadence), periodic mode on the nav wordmark,
     on-reveal mode on section eyebrows/titles (via `useReveal`).
@@ -39,7 +44,7 @@ so the human can verify the font decision first.
   - **← Human visual gate: judge glitch intensity/cadence; dial via the
     documented CSS vars.**
 
-- [ ] **T5 — Startup / intro animation (R4)**
+- [x] **T5 — Startup / intro animation (R4)**
   - Build `Intro.jsx` (+ scoped CSS), mount once in `AppShell`;
     non-blocking overlay, auto-dismiss ~1.0–1.2s, dismiss on
     interaction, `sessionStorage` once-per-session, reduced-motion early
@@ -47,12 +52,12 @@ so the human can verify the font decision first.
   - _Verify:_ content never gated; reduced-motion skips it; build clean.
   - **← Human visual gate: judge intro timing/feel.**
 
-- [ ] **T6 — Scroll-reveal extension (R7)**
+- [x] **T6 — Scroll-reveal extension (R7)**
   - Optional stagger + extend reveal to a few more blocks; keep
     reduced-motion path.
   - _Verify:_ build clean.
 
-- [ ] **T7 — Cleanup + consistency pass (R1.4, R8, R9)**
+- [~] **T7 — Cleanup + consistency pass (R1.4, R8, R9)**
   - After the font pick: remove the losing font `@import`, delete
     `FontToggle.jsx` + its CSS and the AppShell mount, pin the chosen
     `--font-display`.
