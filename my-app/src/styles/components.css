@@ -106,12 +106,39 @@
 }
 
 .navbar__links a {
+    position: relative;
+
     color: var(--text-dim);
     font-size: var(--text-sm);
+
+    transition: color 150ms ease;
 }
 
-.navbar__links a:hover {
+/* Mint underline that grows from the left on hover / keyboard focus. */
+.navbar__links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+
+    width: 100%;
+    height: 2px;
+
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 180ms ease;
+}
+
+.navbar__links a:hover,
+.navbar__links a:focus-visible {
     color: var(--accent);
+    outline: none;
+}
+
+.navbar__links a:hover::after,
+.navbar__links a:focus-visible::after {
+    transform: scaleX(1);
 }
 
 
@@ -275,7 +302,8 @@ main > .section:first-child {
     transition:
         background 150ms ease,
         border-color 150ms ease,
-        transform 150ms ease;
+        box-shadow 180ms ease,
+        transform 180ms ease;
 }
 
 /* Card hero image (project cards and generic cards) */
@@ -299,8 +327,9 @@ main > .section:first-child {
 
 .project-card:hover {
     background: var(--bg-raised-hover);
-    border-color: var(--border-strong);
-    transform: translateY(-2px);
+    border-color: var(--accent-dim-border);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px -14px rgba(62, 232, 168, 0.35);
 }
 
 .project-card__top {
@@ -478,7 +507,8 @@ main > .section:first-child {
     transition:
         background 150ms ease,
         border-color 150ms ease,
-        transform 150ms ease;
+        box-shadow 180ms ease,
+        transform 180ms ease;
 }
 
 .card__body {
@@ -488,8 +518,9 @@ main > .section:first-child {
 .card:hover,
 .card:focus-visible {
     background: var(--bg-raised-hover);
-    border-color: var(--border-strong);
-    transform: translateY(-2px);
+    border-color: var(--accent-dim-border);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px -14px rgba(62, 232, 168, 0.35);
     outline: none;
 }
 
@@ -909,13 +940,23 @@ main > .section:first-child {
     font-size: var(--text-base);
     font-weight: 700;
 
-    transition: background 150ms ease;
+    transition:
+        background 150ms ease,
+        transform 120ms ease,
+        box-shadow 150ms ease;
 }
 
 .link-button:hover,
 .link-button:focus-visible {
     background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px -10px rgba(62, 232, 168, 0.5);
     outline: none;
+}
+
+.link-button:active {
+    transform: translateY(0);
+    box-shadow: none;
 }
 
 .link-button svg {
@@ -932,8 +973,28 @@ main > .section:first-child {
 @media (prefers-reduced-motion: reduce) {
 
     .card,
+    .project-card,
     .modal__close,
-    .modal__link {
+    .modal__link,
+    .navbar__links a,
+    .navbar__links a::after {
+        transition: none;
+    }
+
+    /* No lift/glow motion; colour/border state changes remain. */
+    .card:hover,
+    .card:focus-visible,
+    .project-card:hover,
+    .project-card:focus-visible,
+    .link-button:hover,
+    .link-button:focus-visible {
+        transform: none;
+        box-shadow: none;
+    }
+
+    /* Underline appears instantly rather than growing. */
+    .navbar__links a:hover::after,
+    .navbar__links a:focus-visible::after {
         transition: none;
     }
 
