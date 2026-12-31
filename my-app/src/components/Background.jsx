@@ -82,16 +82,25 @@ function Background() {
         // Tail angle (deg) so the streak trails BEHIND the spark. The
         // bar's bright end is pinned at the spark; at 0deg it points
         // RIGHT (see background.css). CSS rotate is clockwise. The tail
-        // must point OPPOSITE the travel direction:
+        // must point OPPOSITE the travel direction, IN SCREEN SPACE:
         //   moving right -> point left  = 180
         //   moving left  -> point right = 0
         //   moving down  -> point up    = 270
         //   moving up    -> point down  = 90
-        const tailAngle = (dc, dr) => {
-            if (dc === 1) return 180; // moving right -> tail points left
-            if (dc === -1) return 0; // moving left  -> tail points right
-            if (dr === 1) return 270; // moving down  -> tail points up
-            if (dr === -1) return 90; // moving up    -> tail points down
+        //
+        // IMPORTANT: dir is in BAND-LOCAL coords. On the right band the
+        // horizontal axis is mirrored (pixelX = innerWidth - col*NODE),
+        // so band-dc=+1 actually moves the spark LEFT on screen. Convert
+        // to a screen-space dc before choosing the angle, or horizontal
+        // sparks on the right band trail the wrong way. (Vertical is not
+        // mirrored, which is why only horizontal-right looked wrong.)
+        const tailAngle = (spark) => {
+            const [bandDc, dr] = spark.dir;
+            const screenDc = spark.band === 'right' ? -bandDc : bandDc;
+            if (screenDc === 1) return 180; // moving right -> point left
+            if (screenDc === -1) return 0; // moving left  -> point right
+            if (dr === 1) return 270; // moving down -> point up
+            if (dr === -1) return 90; // moving up   -> point down
             return 180;
         };
 
@@ -158,7 +167,7 @@ function Background() {
             spark.el.style.setProperty('--spark-step', `${STEP_MS}ms`);
             spark.el.style.setProperty(
                 '--tail-angle',
-                `${tailAngle(spark.dir[0], spark.dir[1])}deg`
+                `${tailAngle(spark)}deg`
             );
 
             // Appear STATIONARY at the spawn node (no fly-in), then fade
@@ -204,7 +213,7 @@ function Background() {
                 spark.phase = 'post-turn';
                 spark.el.style.setProperty(
                     '--tail-angle',
-                    `${tailAngle(spark.dir[0], spark.dir[1])}deg`
+                    `${tailAngle(spark)}deg`
                 );
             }
 

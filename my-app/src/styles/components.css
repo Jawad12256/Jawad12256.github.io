@@ -294,17 +294,20 @@
 }
 
 /* Section titles/eyebrows glitch more often than the wordmark: shorter
-   gap so mini-bursts recur as you read down the page. */
+   gap so mini-bursts recur as you read down the page. Tear is ~40%
+   stronger than the base for a more pronounced effect (owner request). */
 .section__title,
 .section__eyebrow {
     --glitch-gap: 3.5s;
+    --glitch-shift: 5.5px;
+    --glitch-skew: 2.8deg;
 }
 
 /* Mini variant (eyebrows): smaller tear so the eyebrow flickers subtly
    while the title glitches harder. */
 .glitch--mini {
-    --glitch-shift: 2px;
-    --glitch-skew: 1deg;
+    --glitch-shift: 2.8px;
+    --glitch-skew: 1.4deg;
 }
 
 /* --- On-reveal mode: a single burst when .glitch--burst is added.
@@ -515,7 +518,7 @@
 
 .hero__eyebrow,
 .section__eyebrow {
-    margin-bottom: var(--space-4);
+    margin-bottom: var(--space-6);
 
     color: var(--accent);
     font-family: var(--font-display);
