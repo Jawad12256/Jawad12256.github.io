@@ -4,10 +4,13 @@ Agent implementation checklist. Each task ends with
 `CI=true npm run build` passing warning-clean (R9.2). Tasks are ordered
 so the human can verify the font decision first.
 
-> Status: T1–T6 implemented and built clean. T7 cleanup is split — the
-> font-independent half (consistency sweep, reduced-motion audit,
-> non-regression build) is done; the font-removal half is held for after
-> the owner's Option A/B pick at the T1 visual gate.
+> Status: COMPLETE. T1–T7 done. Owner chose Option B (Chakra Petch) at
+> the T1 gate; T7 pinned it and removed the toggle + Space Grotesk.
+> Post-review refinements also applied: spark tail-direction fix +
+> subtle spark pulse; section titles/eyebrows now glitch periodically
+> (not a single near-invisible on-reveal burst); longer left-to-right
+> glitch-in intro with a larger wordmark. Glitch intensity/cadence and
+> overall look remain open to further owner tuning.
 
 - [x] **T1 — Font A/B scaffolding + toggle (R1)**
   - Add `--font-display` token (A: = `--font-primary`; B: display face)
@@ -57,7 +60,7 @@ so the human can verify the font decision first.
     reduced-motion path.
   - _Verify:_ build clean.
 
-- [~] **T7 — Cleanup + consistency pass (R1.4, R8, R9)**
+- [x] **T7 — Cleanup + consistency pass (R1.4, R8, R9)**
   - After the font pick: remove the losing font `@import`, delete
     `FontToggle.jsx` + its CSS and the AppShell mount, pin the chosen
     `--font-display`.
