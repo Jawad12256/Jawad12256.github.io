@@ -1,4 +1,5 @@
 import { useReveal } from '../hooks/useReveal';
+import Glitch from './Glitch';
 
 function Section({ id, eyebrow, title, children }) {
     const [ref, shown] = useReveal();
@@ -12,13 +13,23 @@ function Section({ id, eyebrow, title, children }) {
 
             <div className="container">
 
-                <p className="section__eyebrow">
+                <Glitch
+                    as="p"
+                    mode="on-reveal"
+                    active={shown}
+                    className="section__eyebrow"
+                >
                     {eyebrow}
-                </p>
+                </Glitch>
 
-                <h2 className="section__title">
+                <Glitch
+                    as="h2"
+                    mode="on-reveal"
+                    active={shown}
+                    className="section__title"
+                >
                     {title}
-                </h2>
+                </Glitch>
 
                 <div className="section__content">
                     {children}

@@ -37,14 +37,36 @@ the workshop. Each inspected area does two things:
 
 ## Cloud/DevOps concepts to teach (brainstorm — not final)
 
-Balance breadth vs depth; a handful done well beats many shallow ones:
-- **VPCs** — network isolation / segmentation.
-- **AWS Cognito** — identity & auth (who's allowed in).
-- **RDS vs DynamoDB** — e.g. frame a performance bottleneck caused by
-  the wrong data store for the access pattern.
-- **AWS WAF** — filtering malicious traffic at the edge.
-- **CapEx → OpEx** — a core Cloud Practitioner value prop (pay-as-you-go
-  vs big upfront hardware spend).
+**Teaching is not constrained to our own architecture.** The workshop is
+a narrative device. A concept is worth teaching if it's a good, accurate
+lesson tied to an area's "vulnerability" or "fix" — it does NOT have to
+appear in how this site is actually hosted. Teaching VPCs, WAF, or
+identity is fine even though our Gen 3 stack may not use them directly.
+If a taught concept happens to match our real architecture, that's a
+happy bonus, not a requirement. (Conversely, where we DO use something
+real — e.g. Postgres + row-level security, a managed firewall,
+preview/production environments, flat-rate pricing — leaning on it makes
+the lesson more authentic.)
+
+Balance breadth vs depth; a handful done well beats many shallow ones.
+Candidate lessons (mix of general cloud and things our Gen 3 stack
+genuinely uses):
+- **VPCs** — network isolation / segmentation. (General; teach freely.)
+- **Identity & auth** — who's allowed in. Frame generically, or via
+  **Better Auth** (what Gen 3 actually uses) rather than Cognito if we
+  want it to match our stack.
+- **Data stores & access patterns** — e.g. relational vs key-value, and
+  why the wrong store causes bottlenecks. Our Gen 3 backend is
+  **PostgreSQL**, so a relational framing is authentic.
+- **Row-level security (RLS)** — authorization living in the database
+  (a real Gen 3 behaviour; strong "patch the vulnerability" fit).
+- **Firewall at the edge (AWS WAF)** — filtering malicious traffic.
+  Gen 3 ships a managed firewall on by default, so this maps to reality.
+- **CapEx → OpEx** — pay-as-you-go vs big upfront hardware spend (core
+  Cloud Practitioner value prop; Gen 3's flat $0+ plan is a concrete
+  example).
+- **Real-time sync: push vs poll** — teachable via PATCHWORK's own live
+  feature (AppSync Events push, or Data API polling).
 Map each to a workshop object/area. Keep explanations short, correct,
 and jargon-aware (Jawad teaches, so pitch it as a good teacher would).
 
@@ -66,12 +88,28 @@ counter / map / pulsing node on the wireframe that everyone sees in real
 time. This both teaches real-time cloud data sync AND is small enough to
 ship.
 
-Implementation options (decide with the Agent Toolkit + current AWS
-docs): the new Amplify (Gen 2) data/auth with AppSync + DynamoDB
-subscriptions, or API Gateway WebSockets + Lambda + DynamoDB. Keep it on
-the Amplify free tier. The real-time layer must be OPTIONAL and
-non-blocking — the experience still works if a visitor is alone or the
-backend is unavailable (graceful degradation).
+Implementation options under the new Amplify (Gen 3). Verified against
+current AWS docs via the Agent Toolkit MCP server:
+- **Gen 3 Data API (poll).** Gen 3's data layer is **PostgreSQL + a
+  PostgREST HTTPS Data API** at `/rest`. It has **no realtime
+  subscriptions and no GraphQL** — the docs say to poll the table to show
+  changes as they happen. So "live" via this path = short-interval
+  polling of a shared Postgres counter/table. Simplest; one service.
+- **AWS AppSync Events (true push).** Serverless WebSocket pub/sub that
+  broadcasts events to many clients with no connection management. It is
+  a **standalone AWS service**, NOT Gen 2 — a Gen 3 app reaches it via a
+  **custom integration** (`aws amplifygen3 integration connect`), with
+  connection details injected as env vars (no creds in code). This gives
+  genuine push.
+- NOTE: the old plan "Amplify Gen 2 AppSync + DynamoDB subscriptions /
+  API Gateway WebSockets + Lambda + DynamoDB" is superseded. Do NOT bolt
+  a Gen 2 backend onto a Gen 3 app to get push — use AppSync Events.
+
+**Preferred design:** AppSync Events for push, with Data API polling as
+the graceful-degradation fallback. Confirm AppSync Events free-tier
+limits before committing. Keep it on the free tier. The real-time layer
+must be OPTIONAL and non-blocking — the experience still works if a
+visitor is alone or the backend is unavailable (graceful degradation).
 
 ## Structure & platform
 

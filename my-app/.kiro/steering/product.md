@@ -89,9 +89,10 @@ it. (Note: the "Minecraft recreation of St Olave's" entry in
 - Works without user accounts for the core portfolio. (PATCHWORK's
   optional real-time feature may use AWS-managed identity/data; keep it
   optional and non-blocking.)
-- Prefer AWS-managed, serverless building blocks (Amplify, and where
-  real-time is added: AppSync/DynamoDB or API Gateway WebSockets +
-  Lambda). No self-managed servers.
+- Prefer AWS-managed, serverless building blocks (the new Amplify Gen 3,
+  and where real-time is added: AWS AppSync Events for push, or the Gen 3
+  Data API with polling). No self-managed servers. (See `patchwork.md`
+  and `tech.md` for the Gen 3 real-time detail.)
 - No secrets/credentials in source. No inventing personal achievements,
   results, dates, or claims — ask when factual info is missing.
 - Must remain mobile-friendly, including PATCHWORK (avoid clutter;
