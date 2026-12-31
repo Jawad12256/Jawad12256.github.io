@@ -6,66 +6,94 @@ inclusion: always
 
 ## Purpose
 
-This is a personal portfolio for a Design Engineering undergraduate.
-It showcases projects, engineering experience, technical skills,
-achievements and personal interests.
+A personal portfolio for Jawad Uddin, a Design Engineering undergraduate
+at Imperial College London. It showcases projects, engineering
+experience, technical skills, achievements, events and interests, and
+communicates the breadth of Design Engineering — software, electronics,
+mechanical engineering, product design, manufacturing and creative
+problem-solving.
 
-The portfolio should communicate the breadth of Design Engineering:
-combining software, electronics, mechanical engineering, product
-design, manufacturing, robotics and creative problem-solving.
+The site has two parts that live as SEPARATE pages (client-side routes):
 
-It is also being developed for the AWS Student Builder Challenge.
-The project should demonstrate technical ability and creativity
-without sacrificing its usefulness as a professional portfolio.
+1. **The main portfolio** — hero, projects, experience, a combined
+   "Certifications, competitions & awards" section, events, contact, and
+   a masonry **Gallery** page. Conventional, fast, usable.
+2. **PATCHWORK** — a live, cloud-teaching interactive experience (see
+   `patchwork.md`). This is the site's signature creative feature and
+   the centrepiece of the current overhaul.
+
+## Current overhaul (what we are building now)
+
+Two goals, pursued together:
+
+1. **Restyle/retheme** the whole site toward a bolder, more breathable,
+   high-contrast, animation-rich aesthetic (see `design-language.md`),
+   inspired by the AWS Student Builder Group Northumbria site, while
+   keeping Jawad's identity (notably the mint accent).
+2. **Build PATCHWORK** — an isometric "personal workshop" room where
+   visitors optionally learn fundamental Cloud / DevOps concepts by
+   investigating a narrative (hackers have breached the workshop; the
+   visitor inspects areas to patch vulnerabilities). Each area ties to a
+   real part of Jawad's portfolio AND teaches an AWS/cloud idea. It is
+   explicitly a LIVE cloud experience (see the real-time note in
+   `patchwork.md`), not a static toy — visitors should understand it as
+   a cloud-teaching experience.
+
+### Hackathon context
+
+The overhaul targets the **AWS "Amplify Your Ideas" hackathon**
+(builder.aws.com). Key hard requirements to keep in view throughout:
+- Built using the **AWS Agent Toolkit with the Amplify skill** (proof
+  required) — this must be set up and genuinely used.
+- Deployed on **AWS Amplify** (free tier), reachable at a public URL
+  during judging.
+- Public **GitHub repo + README**, a **<3-min demo video**, and a
+  **500+ word article**.
+- One **category tag** — intended: `#personal-expression`.
+- Judged 25% each on: technical innovation/originality, craft/execution,
+  usefulness/impact, creativity/storytelling.
+Timeline: projects due by 15 January.
+
+The strategic bet: a static portfolio scores low on "technical
+innovation". PATCHWORK's teaching-through-using-AWS concept, plus one
+tasteful real-time/multi-user cloud feature, is the differentiator.
+
+## Removed
+
+**Crafting Mode has been removed entirely** (a Minecraft-inspired
+crafting mini-game). It will not return. Do not reference or reinstate
+it. (Note: the "Minecraft recreation of St Olave's" entry in
+`projects.js` is a genuine portfolio PROJECT and stays.)
 
 ## Target audience
 
 - Internship and graduate recruiters
 - Engineering and technology professionals
-- University peers and collaborators
-- Anyone interested in the author's projects and work
+- University peers, students Jawad teaches/leads, and collaborators
+- Hackathon judges
 
 ## Core experience
 
-The portfolio should:
-- Make the author's identity and interests immediately apparent.
-- Present projects and experience in a clear, visual way.
-- Allow visitors to explore detailed project information.
-- Include a gallery derived from existing project and experience
-  images rather than maintaining duplicate assets.
-- Include an optional Minecraft-inspired Crafting Mode.
-- Remain a conventional, usable portfolio even if visitors never
-  interact with Crafting Mode.
-
-## Design direction
-
-The visual identity is dark, technical and minimal.
-
-Use the existing design tokens:
-- Background: #0a0c10
-- Raised background: #12151b
-- Raised hover: #181c24
-- Sunken background: #06070a
-- Border: #232833
-- Strong border: #343b48
-- Heading text: #eef1f5
-- Body text: #aab2c0
-- Dim text: #5b6472
-- Accent: #3ee8a8
-- Accent hover: #5ff0b8
-
-Use JetBrains Mono where appropriate.
-
-Avoid unnecessary visual clutter, excessive gradients,
-generic template aesthetics and gratuitous animation.
+- Make Jawad's identity and interests immediately apparent.
+- Present projects and experience clearly and visually; a reusable
+  content modal shows details; a Gallery aggregates existing images
+  (no duplicated assets).
+- Offer PATCHWORK as an optional, genuinely enjoyable cloud-teaching
+  experience that rewards curiosity — the portfolio remains fully usable
+  without ever entering it.
+- Communicate that Design Engineering is about combining disciplines to
+  build something new.
 
 ## Product constraints
 
-- The portfolio must work without user accounts.
-- No backend or database is required.
-- No AI API calls or live AI processing.
-- Crafting Mode must be optional.
-- All ordinary portfolio content must remain accessible without
-  completing the game.
-- Do not invent personal achievements, project details or claims.
-  Ask for clarification where factual information is missing.
+- Works without user accounts for the core portfolio. (PATCHWORK's
+  optional real-time feature may use AWS-managed identity/data; keep it
+  optional and non-blocking.)
+- Prefer AWS-managed, serverless building blocks (Amplify, and where
+  real-time is added: AppSync/DynamoDB or API Gateway WebSockets +
+  Lambda). No self-managed servers.
+- No secrets/credentials in source. No inventing personal achievements,
+  results, dates, or claims — ask when factual info is missing.
+- Must remain mobile-friendly, including PATCHWORK (avoid clutter;
+  design the isometric experience to degrade gracefully on small
+  screens).
