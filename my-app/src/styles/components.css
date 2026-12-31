@@ -129,9 +129,9 @@
 .hero__inner {
     display: flex;
     align-items: center;
-    gap: var(--space-10);
+    gap: var(--space-12);
 
-    padding-top: var(--space-12);
+    padding-top: 4.5rem;
 }
 
 .hero__content {
@@ -144,8 +144,10 @@
 
     color: var(--accent);
     font-family: var(--font-display);
-    font-size: var(--text-base);
-    font-weight: 600;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
 }
 
 .hero h1 {
@@ -200,7 +202,7 @@
    ================================ */
 
 .section {
-    padding-block: 6rem;
+    padding-block: 7.5rem;
     border-top: 1px solid var(--border);
 }
 
@@ -235,7 +237,7 @@ main > .section:first-child {
 }
 
 .section__title {
-    margin-bottom: var(--space-8);
+    margin-bottom: var(--space-10);
 }
 
 .section__content {

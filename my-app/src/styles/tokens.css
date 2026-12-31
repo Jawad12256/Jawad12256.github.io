@@ -83,9 +83,13 @@ html[data-font="b"] {
     --text-sm: 0.8125rem;
     --text-base: 0.9375rem;
     --text-lg: 1.125rem;
-    --text-xl: 1.5rem;
-    --text-2xl: 2rem;
-    --text-3xl: 2.5rem;
+    --text-xl: 1.625rem;
+    --text-2xl: 2.25rem;
+    --text-3xl: 3rem;
+
+    /* Heading weight + leading (bolder, tighter display look). */
+    --weight-heading: 700;
+    --leading-heading: 1.12;
 
 
     /* ================================
