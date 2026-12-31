@@ -626,6 +626,63 @@ main > .section:first-child {
     transform: none;
 }
 
+/* Gentle stagger: within a revealed section, cards fade in with a small
+   per-item delay for a cascading entrance. Opacity-only so it never
+   competes with the transform-based hover lift. The whole .section also
+   slides up via .reveal, so the group still has vertical motion. */
+.section .project-card,
+.section .card,
+.section .gallery-item {
+    opacity: 0;
+    transition: opacity 450ms ease;
+}
+
+.reveal--shown .project-card,
+.reveal--shown .card,
+.reveal--shown .gallery-item {
+    opacity: 1;
+}
+
+.reveal--shown .project-card:nth-child(2),
+.reveal--shown .card:nth-child(2) {
+    transition-delay: 60ms;
+}
+
+.reveal--shown .project-card:nth-child(3),
+.reveal--shown .card:nth-child(3) {
+    transition-delay: 120ms;
+}
+
+.reveal--shown .project-card:nth-child(4),
+.reveal--shown .card:nth-child(4) {
+    transition-delay: 180ms;
+}
+
+.reveal--shown .project-card:nth-child(n + 5),
+.reveal--shown .card:nth-child(n + 5) {
+    transition-delay: 240ms;
+}
+
+/* Keep hover/focus crisp: no leftover reveal stagger delay on interact. */
+.reveal--shown .project-card:hover,
+.reveal--shown .project-card:focus-visible,
+.reveal--shown .card:hover,
+.reveal--shown .card:focus-visible,
+.reveal--shown .gallery-item:hover,
+.reveal--shown .gallery-item:focus-visible {
+    transition-delay: 0s;
+}
+
+/* Reduced motion: no fade/stagger; items are simply present. */
+@media (prefers-reduced-motion: reduce) {
+    .section .project-card,
+    .section .card,
+    .section .gallery-item {
+        opacity: 1;
+        transition: none;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .reveal {
         opacity: 1;
