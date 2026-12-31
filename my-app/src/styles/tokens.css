@@ -29,23 +29,9 @@
 
     --font-primary: "JetBrains Mono", monospace;
 
-    /* Heading face. Driven by the A/B font toggle via html[data-font].
-       Default (no attribute) = Option A = same as body (mono). The
-       toggle sets data-font="b" to use the display face. After the
-       owner picks, T7 pins the winner and removes the toggle. */
+    /* Heading face. Driven by the A/B font toggle via html[data-font]
+       (see the two blocks below). Default = Option A = mono body face. */
     --font-display: var(--font-primary);
-}
-
-/* Option A: headings use the mono body face (status quo). */
-html[data-font="a"] {
-    --font-display: var(--font-primary);
-}
-
-/* Option B: headings use the bold display face (Chakra Petch), body
-   stays JetBrains Mono. Space Grotesk is the one-line alternate:
-   swap the family name below to compare. */
-html[data-font="b"] {
-    --font-display: "Chakra Petch", "Space Grotesk", sans-serif;
 
 
     /* ================================
@@ -98,4 +84,23 @@ html[data-font="b"] {
 
     --content-width: 1180px;
     --nav-height: 64px;
+}
+
+
+/* ================================
+   A/B heading-font switch (TEMPORARY — driven by FontToggle.jsx).
+   Each block overrides ONLY --font-display. Remove with Spec task T7
+   once the owner picks, pinning the winner into :root above.
+   ================================ */
+
+/* Option A: headings use the mono body face (status quo). */
+html[data-font="a"] {
+    --font-display: var(--font-primary);
+}
+
+/* Option B: headings use the bold display face (Chakra Petch); body
+   stays JetBrains Mono. Space Grotesk is the one-line alternate — swap
+   the first family name to compare. */
+html[data-font="b"] {
+    --font-display: "Chakra Petch", "Space Grotesk", sans-serif;
 }
