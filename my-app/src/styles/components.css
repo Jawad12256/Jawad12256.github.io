@@ -143,6 +143,125 @@
 
 
 /* ================================
+   Startup intro overlay (see Intro.jsx) — removable
+   ================================ */
+
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* Non-interactive: never blocks the content rendered underneath. */
+    pointer-events: none;
+
+    background: var(--bg);
+
+    /* Hold briefly, then fade the whole overlay out and stay gone. */
+    animation: intro-fade 1100ms ease forwards;
+}
+
+/* Mint scan line sweeping top-to-bottom through the dark field. */
+.intro__scan {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--accent),
+        transparent
+    );
+    box-shadow: 0 0 24px 4px rgba(62, 232, 168, 0.5);
+
+    animation: intro-scan 700ms ease-in-out forwards;
+}
+
+.intro__wordmark {
+    color: var(--text-heading);
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    font-weight: var(--weight-heading);
+    letter-spacing: 0.04em;
+
+    opacity: 0;
+    animation: intro-wordmark 900ms ease forwards;
+}
+
+.intro__wordmark span {
+    color: var(--accent);
+}
+
+@keyframes intro-fade {
+    0%,
+    70% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes intro-scan {
+    0% {
+        top: 0;
+        opacity: 0;
+    }
+    15% {
+        opacity: 1;
+    }
+    85% {
+        opacity: 1;
+    }
+    100% {
+        top: 100%;
+        opacity: 0;
+    }
+}
+
+@keyframes intro-wordmark {
+    0%,
+    20% {
+        opacity: 0;
+        transform: translateY(6px);
+        clip-path: inset(0 0 100% 0);
+    }
+    45% {
+        opacity: 1;
+        transform: translateY(0);
+        clip-path: inset(0 0 0 0);
+    }
+    55% {
+        /* a quick glitch flick as it lands */
+        transform: translateX(-3px);
+    }
+    60% {
+        transform: translateX(3px);
+    }
+    65%,
+    100% {
+        opacity: 1;
+        transform: translate(0);
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+/* The component already returns null under reduced motion, but guard the
+   CSS too in case the overlay is ever rendered: show nothing animated. */
+@media (prefers-reduced-motion: reduce) {
+    .intro {
+        display: none;
+    }
+}
+
+
+/* ================================
    Glitch effect (reusable; see Glitch.jsx)
    Moderate-to-severe but used sparingly (wordmark + section eyebrows/
    titles only). CSS-first: two data-text copies sliced with clip-path.
