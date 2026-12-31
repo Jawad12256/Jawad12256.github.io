@@ -143,6 +143,258 @@
 
 
 /* ================================
+   Glitch effect (reusable; see Glitch.jsx)
+   Moderate-to-severe but used sparingly (wordmark + section eyebrows/
+   titles only). CSS-first: two data-text copies sliced with clip-path.
+   ================================ */
+
+.glitch {
+    /* --- TWEAK POINTS -------------------------------------------------
+       --glitch-shift   : max horizontal tear distance (severity).
+       --glitch-skew    : max skew during a burst (severity).
+       --glitch-burst   : how long one burst lasts.
+       --glitch-gap     : idle time between periodic bursts (cadence).
+       Raise shift/skew for more severe; raise gap for rarer bursts.  */
+    --glitch-shift: 4px;
+    --glitch-skew: 2deg;
+    --glitch-burst: 450ms;
+    --glitch-gap: 7s;
+
+    position: relative;
+    display: inline-block;
+    /* keep the tear within the element's box: no layout shift */
+}
+
+/* The two coloured slice copies sit exactly over the real text. */
+.glitch::before,
+.glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+    opacity: 0;
+    /* inherit font/colour/weight from the element */
+    color: inherit;
+    background: var(--bg);
+}
+
+/* Cyan-leaning slice (uses the mint accent) pulled one way... */
+.glitch::before {
+    text-shadow: -1px 0 var(--accent);
+    clip-path: inset(0 0 0 0);
+}
+
+/* ...magenta-leaning slice pulled the other, for the classic split. */
+.glitch::after {
+    text-shadow: 1px 0 #ff4d9d;
+    clip-path: inset(0 0 0 0);
+}
+
+/* --- Periodic mode: mostly idle, brief bursts on a long loop ------- */
+.glitch--periodic::before {
+    animation: glitch-slice-a
+        calc(var(--glitch-burst) + var(--glitch-gap)) steps(2, end) infinite;
+}
+
+.glitch--periodic::after {
+    animation: glitch-slice-b
+        calc(var(--glitch-burst) + var(--glitch-gap)) steps(2, end) infinite;
+}
+
+.glitch--periodic {
+    animation: glitch-jolt
+        calc(var(--glitch-burst) + var(--glitch-gap)) steps(2, end) infinite;
+}
+
+/* --- On-reveal mode: a single burst when .glitch--burst is added.
+   Uses full-timeline keyframes so the tear spans the whole burst. ---- */
+.glitch--on-reveal.glitch--burst::before {
+    animation: glitch-burst-a var(--glitch-burst) steps(2, end) 1;
+}
+
+.glitch--on-reveal.glitch--burst::after {
+    animation: glitch-burst-b var(--glitch-burst) steps(2, end) 1;
+}
+
+.glitch--on-reveal.glitch--burst {
+    animation: glitch-burst-jolt var(--glitch-burst) steps(2, end) 1;
+}
+
+/* Keyframes. The burst occupies only the first fraction of the periodic
+   timeline (the rest is idle), so bursts are brief and infrequent. */
+@keyframes glitch-slice-a {
+    0% {
+        opacity: 0;
+        transform: translate(0);
+        clip-path: inset(0 0 0 0);
+    }
+    1% {
+        opacity: 0.9;
+        transform: translate(calc(var(--glitch-shift) * -1), -1px);
+        clip-path: inset(0 0 68% 0);
+    }
+    3% {
+        transform: translate(var(--glitch-shift), 1px);
+        clip-path: inset(40% 0 20% 0);
+    }
+    5% {
+        transform: translate(calc(var(--glitch-shift) * -0.6), 0);
+        clip-path: inset(78% 0 4% 0);
+    }
+    7% {
+        opacity: 0.9;
+        transform: translate(var(--glitch-shift), 0);
+        clip-path: inset(10% 0 60% 0);
+    }
+    8%,
+    100% {
+        opacity: 0;
+        transform: translate(0);
+    }
+}
+
+@keyframes glitch-slice-b {
+    0% {
+        opacity: 0;
+        transform: translate(0);
+        clip-path: inset(0 0 0 0);
+    }
+    1% {
+        opacity: 0.9;
+        transform: translate(var(--glitch-shift), 1px);
+        clip-path: inset(72% 0 8% 0);
+    }
+    3% {
+        transform: translate(calc(var(--glitch-shift) * -1), -1px);
+        clip-path: inset(16% 0 54% 0);
+    }
+    5% {
+        transform: translate(calc(var(--glitch-shift) * 0.6), 0);
+        clip-path: inset(44% 0 36% 0);
+    }
+    7% {
+        opacity: 0.9;
+        transform: translate(calc(var(--glitch-shift) * -1), 0);
+        clip-path: inset(4% 0 82% 0);
+    }
+    8%,
+    100% {
+        opacity: 0;
+        transform: translate(0);
+    }
+}
+
+/* Subtle skew on the real text during the burst, then rest. */
+@keyframes glitch-jolt {
+    0%,
+    100% {
+        transform: skewX(0);
+    }
+    1% {
+        transform: skewX(var(--glitch-skew));
+    }
+    3% {
+        transform: skewX(calc(var(--glitch-skew) * -1));
+    }
+    5% {
+        transform: skewX(calc(var(--glitch-skew) * 0.5));
+    }
+    7% {
+        transform: skewX(0);
+    }
+}
+
+/* On-reveal burst keyframes: the tear spans the full --glitch-burst
+   duration (vs the periodic keyframes, which are mostly idle). */
+@keyframes glitch-burst-a {
+    0% {
+        opacity: 0.9;
+        transform: translate(calc(var(--glitch-shift) * -1), -1px);
+        clip-path: inset(0 0 68% 0);
+    }
+    25% {
+        transform: translate(var(--glitch-shift), 1px);
+        clip-path: inset(40% 0 20% 0);
+    }
+    50% {
+        transform: translate(calc(var(--glitch-shift) * -0.6), 0);
+        clip-path: inset(78% 0 4% 0);
+    }
+    75% {
+        opacity: 0.9;
+        transform: translate(var(--glitch-shift), 0);
+        clip-path: inset(10% 0 60% 0);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(0);
+    }
+}
+
+@keyframes glitch-burst-b {
+    0% {
+        opacity: 0.9;
+        transform: translate(var(--glitch-shift), 1px);
+        clip-path: inset(72% 0 8% 0);
+    }
+    25% {
+        transform: translate(calc(var(--glitch-shift) * -1), -1px);
+        clip-path: inset(16% 0 54% 0);
+    }
+    50% {
+        transform: translate(calc(var(--glitch-shift) * 0.6), 0);
+        clip-path: inset(44% 0 36% 0);
+    }
+    75% {
+        opacity: 0.9;
+        transform: translate(calc(var(--glitch-shift) * -1), 0);
+        clip-path: inset(4% 0 82% 0);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(0);
+    }
+}
+
+@keyframes glitch-burst-jolt {
+    0% {
+        transform: skewX(var(--glitch-skew));
+    }
+    33% {
+        transform: skewX(calc(var(--glitch-skew) * -1));
+    }
+    66% {
+        transform: skewX(calc(var(--glitch-skew) * 0.5));
+    }
+    100% {
+        transform: skewX(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .glitch::before,
+    .glitch::after {
+        display: none;
+    }
+
+    .glitch--periodic,
+    .glitch--on-reveal,
+    .glitch--periodic::before,
+    .glitch--periodic::after,
+    .glitch--on-reveal.glitch--burst,
+    .glitch--on-reveal.glitch--burst::before,
+    .glitch--on-reveal.glitch--burst::after {
+        animation: none;
+    }
+}
+
+
+/* ================================
    Hero
    ================================ */
 

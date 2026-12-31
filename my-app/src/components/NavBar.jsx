@@ -1,4 +1,5 @@
 import { Link, useNavigate, useLocation } from 'react-router-dom';
+import Glitch from './Glitch';
 
 const SECTIONS = [
     { id: 'projects', label: 'Projects' },
@@ -35,7 +36,8 @@ function Navbar() {
             <div className="container navbar__inner">
 
                 <Link to="/" className="navbar__logo">
-                    JAWAD<span>.</span>
+                    <Glitch mode="periodic">JAWAD</Glitch>
+                    <span>.</span>
                 </Link>
 
                 <div className="navbar__links">
