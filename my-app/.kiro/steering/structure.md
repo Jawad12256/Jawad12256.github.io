@@ -81,10 +81,16 @@ and experience image collections.
 Do not create a second copy of the same image assets or
 maintain a separate manually duplicated gallery dataset.
 
-### Crafting Mode
+### PATCHWORK
 
-Crafting Mode should reference existing project IDs rather
-than duplicating project descriptions or content.
+PATCHWORK is a separate page/route (see `patchwork.md`). It must reuse
+the existing ModalContext + ContentModal and the normalised portfolio
+data for any portfolio item an inspected area opens — reference existing
+project IDs rather than duplicating project descriptions or content.
 
-Keep game-specific logic separate from the main portfolio
+Keep PATCHWORK-specific logic (the isometric scene, narrative, cloud
+lessons, any real-time layer) separate from the main portfolio
 presentation components.
+
+(Crafting Mode has been removed entirely and must not return; see
+`product.md`.)
