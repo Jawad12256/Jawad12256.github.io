@@ -29,6 +29,24 @@
 
     --font-primary: "JetBrains Mono", monospace;
 
+    /* Heading face. Driven by the A/B font toggle via html[data-font].
+       Default (no attribute) = Option A = same as body (mono). The
+       toggle sets data-font="b" to use the display face. After the
+       owner picks, T7 pins the winner and removes the toggle. */
+    --font-display: var(--font-primary);
+}
+
+/* Option A: headings use the mono body face (status quo). */
+html[data-font="a"] {
+    --font-display: var(--font-primary);
+}
+
+/* Option B: headings use the bold display face (Chakra Petch), body
+   stays JetBrains Mono. Space Grotesk is the one-line alternate:
+   swap the family name below to compare. */
+html[data-font="b"] {
+    --font-display: "Chakra Petch", "Space Grotesk", sans-serif;
+
 
     /* ================================
        Border Radius
