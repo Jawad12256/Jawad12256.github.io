@@ -134,7 +134,7 @@
     border-top: 1px solid var(--border);
 }
 
-/* The first section on a routed page (Craft, Gallery) should sit near
+/* The first section on a routed page (e.g. Gallery) should sit near
    the top rather than after a full 6rem gap. */
 main > .section:first-child {
     padding-top: var(--space-8);

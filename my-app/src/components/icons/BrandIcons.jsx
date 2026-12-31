@@ -100,37 +100,3 @@ export function ExternalIcon(props) {
         </svg>
     );
 }
-
-export function SoundOnIcon(props) {
-    return (
-        <svg {...base} {...props} fill="none" stroke="currentColor"
-            strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M11 5 6 9H2v6h4l5 4z" />
-            <path d="M15.5 8.5a5 5 0 0 1 0 7" />
-            <path d="M18.5 5.5a9 9 0 0 1 0 13" />
-        </svg>
-    );
-}
-
-export function SoundOffIcon(props) {
-    return (
-        <svg {...base} {...props} fill="none" stroke="currentColor"
-            strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M11 5 6 9H2v6h4l5 4z" />
-            <line x1="22" y1="9" x2="16" y2="15" />
-            <line x1="16" y1="9" x2="22" y2="15" />
-        </svg>
-    );
-}
-
-export function PickaxeIcon(props) {
-    return (
-        <svg {...base} {...props} fill="none" stroke="currentColor"
-            strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M14 10 3 21" />
-            <path d="M3.5 3.5a16 16 0 0 1 8 4" />
-            <path d="M20.5 3.5a16 16 0 0 0-8 4" />
-            <path d="M12 5.5 14.5 8" />
-        </svg>
-    );
-}
