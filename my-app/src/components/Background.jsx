@@ -80,14 +80,19 @@ function Background() {
         window.addEventListener('resize', onResize);
 
         // Tail angle (deg) so the streak trails BEHIND the spark. The
-        // bar rests pointing LEFT (bright end at the spark); CSS rotate
-        // is clockwise, so: left=0, up=90, right=180, down=270.
+        // bar's bright end is pinned at the spark; at 0deg it points
+        // RIGHT (see background.css). CSS rotate is clockwise. The tail
+        // must point OPPOSITE the travel direction:
+        //   moving right -> point left  = 180
+        //   moving left  -> point right = 0
+        //   moving down  -> point up    = 270
+        //   moving up    -> point down  = 90
         const tailAngle = (dc, dr) => {
-            if (dc === 1) return 0; // moving right -> tail points left
-            if (dc === -1) return 180; // moving left  -> tail points right
-            if (dr === 1) return 90; // moving down  -> tail points up
-            if (dr === -1) return 270; // moving up    -> tail points down
-            return 0;
+            if (dc === 1) return 180; // moving right -> tail points left
+            if (dc === -1) return 0; // moving left  -> tail points right
+            if (dr === 1) return 270; // moving down  -> tail points up
+            if (dr === -1) return 90; // moving up    -> tail points down
+            return 180;
         };
 
         // Pool of reusable spark elements + their state.

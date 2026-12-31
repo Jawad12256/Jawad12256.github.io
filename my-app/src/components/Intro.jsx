@@ -15,7 +15,7 @@
 import { useEffect, useState } from 'react';
 
 const SESSION_KEY = 'intro-played';
-const DURATION_MS = 1100;
+const DURATION_MS = 1900;
 
 const prefersReducedMotion = () =>
     typeof window !== 'undefined' &&

@@ -160,8 +160,9 @@
 
     background: var(--bg);
 
-    /* Hold briefly, then fade the whole overlay out and stay gone. */
-    animation: intro-fade 1100ms ease forwards;
+    /* Start on a blank dark screen, hold while the wordmark glitches in
+       left-to-right, then fade the whole overlay out and stay gone. */
+    animation: intro-fade 1900ms ease forwards;
 }
 
 /* Mint scan line sweeping top-to-bottom through the dark field. */
@@ -180,10 +181,14 @@
     );
     box-shadow: 0 0 24px 4px rgba(62, 232, 168, 0.5);
 
-    animation: intro-scan 700ms ease-in-out forwards;
+    /* A vertical mint edge that sweeps left-to-right, reading as the
+       'cursor' the wordmark glitches in behind. */
+    animation: intro-sweep 1200ms ease-in-out forwards;
 }
 
 .intro__wordmark {
+    position: relative;
+
     color: var(--text-heading);
     font-family: var(--font-display);
     font-size: clamp(3.5rem, 11vw, 7rem);
@@ -191,7 +196,8 @@
     letter-spacing: 0.04em;
 
     opacity: 0;
-    animation: intro-wordmark 900ms ease forwards;
+    /* Revealed left-to-right by a clip-path wipe, with slice jitter. */
+    animation: intro-wordmark 1500ms ease forwards;
 }
 
 .intro__wordmark span {
@@ -200,7 +206,7 @@
 
 @keyframes intro-fade {
     0%,
-    70% {
+    78% {
         opacity: 1;
     }
     100% {
@@ -208,47 +214,67 @@
     }
 }
 
-@keyframes intro-scan {
+/* The scan element is repurposed as a thin VERTICAL bar sweeping across
+   the wordmark line from left to right. */
+.intro__scan {
+    width: 3px;
+    height: clamp(3.5rem, 11vw, 7rem);
+    top: 50%;
+    left: 0;
+    right: auto;
+    transform: translateY(-50%);
+}
+
+@keyframes intro-sweep {
     0% {
-        top: 0;
+        left: 18%;
         opacity: 0;
     }
-    15% {
+    12% {
         opacity: 1;
     }
-    85% {
+    80% {
+        left: 82%;
         opacity: 1;
     }
     100% {
-        top: 100%;
+        left: 82%;
         opacity: 0;
     }
 }
 
 @keyframes intro-wordmark {
+    /* Blank at first, then wipe in from the left edge (inset shrinks from
+       the right). Brief horizontal slice jitter mid-wipe reads as glitch;
+       settles clean. */
     0%,
-    20% {
+    8% {
         opacity: 0;
-        transform: translateY(6px);
-        clip-path: inset(0 0 100% 0);
+        clip-path: inset(0 100% 0 0);
+        transform: translateX(0);
     }
-    45% {
+    18% {
         opacity: 1;
-        transform: translateY(0);
-        clip-path: inset(0 0 0 0);
+        clip-path: inset(0 100% 0 0);
+    }
+    40% {
+        opacity: 1;
+        clip-path: inset(0 55% 0 0);
+        transform: translateX(-2px);
     }
     55% {
-        /* a quick glitch flick as it lands */
-        transform: translateX(-3px);
+        clip-path: inset(0 30% 0 0);
+        transform: translateX(2px);
     }
-    60% {
-        transform: translateX(3px);
+    70% {
+        clip-path: inset(0 8% 0 0);
+        transform: translateX(-1px);
     }
-    65%,
+    82%,
     100% {
         opacity: 1;
-        transform: translate(0);
         clip-path: inset(0 0 0 0);
+        transform: translateX(0);
     }
 }
 
@@ -314,20 +340,39 @@
     clip-path: inset(0 0 0 0);
 }
 
-/* --- Periodic mode: mostly idle, brief bursts on a long loop ------- */
+/* --- Periodic mode: mostly idle, brief bursts on a long loop.
+   --glitch-delay (set per instance) desyncs elements so they don't all
+   fire together; it applies to the element and BOTH slice copies. ----- */
 .glitch--periodic::before {
     animation: glitch-slice-a
         calc(var(--glitch-burst) + var(--glitch-gap)) steps(2, end) infinite;
+    animation-delay: var(--glitch-delay, 0s);
 }
 
 .glitch--periodic::after {
     animation: glitch-slice-b
         calc(var(--glitch-burst) + var(--glitch-gap)) steps(2, end) infinite;
+    animation-delay: var(--glitch-delay, 0s);
 }
 
 .glitch--periodic {
     animation: glitch-jolt
         calc(var(--glitch-burst) + var(--glitch-gap)) steps(2, end) infinite;
+    animation-delay: var(--glitch-delay, 0s);
+}
+
+/* Section titles/eyebrows glitch more often than the wordmark: shorter
+   gap so mini-bursts recur as you read down the page. */
+.section__title,
+.section__eyebrow {
+    --glitch-gap: 3.5s;
+}
+
+/* Mini variant (eyebrows): smaller tear so the eyebrow flickers subtly
+   while the title glitches harder. */
+.glitch--mini {
+    --glitch-shift: 2px;
+    --glitch-skew: 1deg;
 }
 
 /* --- On-reveal mode: a single burst when .glitch--burst is added.
