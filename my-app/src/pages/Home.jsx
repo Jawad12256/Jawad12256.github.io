@@ -1,10 +1,17 @@
+import { Link } from 'react-router-dom';
+
 import Section from '../components/Section';
 import ProjectCard from '../components/ProjectCard';
 import Card from '../components/Card';
-import IdentityMarquee from '../components/IdentityMarquee';
 import Paragraphs from '../components/Paragraphs';
 import LinkButton from '../components/LinkButton';
-import { ImagesIcon } from '../components/icons/BrandIcons';
+import KineticName from '../components/KineticName';
+import TiltCard from '../components/TiltCard';
+import {
+    ArrowUpRightIcon,
+    GridIcon,
+    DownloadIcon
+} from '../components/icons/BrandIcons';
 import { useModal } from '../context/ModalContext';
 
 import {
@@ -27,33 +34,35 @@ import {
 function Home() {
     const { openItem } = useModal();
 
+    // Smooth-scroll to the Projects section (we're already on Home).
+    const scrollToProjects = (event) => {
+        event.preventDefault();
+        const el = document.getElementById('projects');
+        if (el) {
+            el.scrollIntoView({ behavior: 'smooth' });
+        }
+    };
+
     return (
         <div id="top">
 
             {/* Hero */}
-            <section className="hero" id="top">
-
-                <IdentityMarquee
-                    items={profile.marqueeItems}
-                />
+            <section className="hero">
 
                 <div className="container hero__inner">
-
-                    <div className="hero__photo">
-                        <img
-                            src={profile.profilePhoto}
-                            alt={`${profile.name} professional portrait`}
-                        />
-                    </div>
 
                     <div className="hero__content">
 
                         <p className="hero__eyebrow">
-                            {profile.title}
+                            {`// ${profile.title.toUpperCase()}`}
                         </p>
 
-                        <h1>
-                            {profile.greeting}
+                        <h1 className="hero__headline">
+                            {profile.greetingPrefix}{' '}
+                            <KineticName
+                                name={profile.heroName}
+                                roles={profile.heroRoles}
+                            />
                         </h1>
 
                         <Paragraphs
@@ -62,13 +71,38 @@ function Home() {
                         />
 
                         <div className="hero__actions">
-                            <LinkButton
-                                to="/gallery"
-                                icon={ImagesIcon}
-                                label="See my Gallery"
-                            />
+                            <Link
+                                className="cta cta--primary"
+                                to="/#projects"
+                                onClick={scrollToProjects}
+                            >
+                                <ArrowUpRightIcon />
+                                <span>Projects</span>
+                            </Link>
+
+                            <Link className="cta cta--outline" to="/gallery">
+                                <GridIcon />
+                                <span>Gallery</span>
+                            </Link>
+
+                            <a
+                                className="cta cta--outline"
+                                href={`${process.env.PUBLIC_URL}/cv.pdf`}
+                                target="_blank"
+                                rel="noreferrer noopener"
+                            >
+                                <DownloadIcon />
+                                <span>CV</span>
+                            </a>
                         </div>
 
+                    </div>
+
+                    <div className="hero__photo">
+                        <TiltCard
+                            src={profile.profilePhoto}
+                            alt={`${profile.name} professional portrait`}
+                        />
                     </div>
 
                 </div>

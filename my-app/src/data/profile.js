@@ -11,6 +11,11 @@ export const profile = {
 
     greeting: "Hi there, I'm Jawad.",
 
+    // Hero headline is split so the trailing name is a kinetic "slot"
+    // that cycles name -> roles -> name. greeting kept for reference.
+    greetingPrefix: "Hi there, I'm",
+    heroName: 'Jawad.',
+
     title: 'Multidisciplinary Design Engineer',
 
     profilePhoto,
@@ -25,16 +30,18 @@ export const profile = {
         'Send me your best ideas, opportunities, and cat pictures!'
     ],
 
-    marqueeItems: [
-        'Design Engineer',
-        '3D-Printing Enthusiast',
-        'Software Developer',
-        'Tutor',
-        'Academic Representative',
-        'Muslim',
-        'Competitive Splatoon Player',
-        'Video Editor',
-        'UK Space Design National Champion'
+    // Roles cycled by the hero kinetic slot. Shortened from the old
+    // marquee list for the headline context (e.g. "Academic Rep",
+    // "UK Space Design Champ"); "Muslim" and "Competitive Splatoon
+    // Player" intentionally excluded here.
+    heroRoles: [
+        'a Design Engineer.',
+        'a Video Editor.',
+        'a Software Developer.',
+        'a 3D-Printing Enthusiast.',
+        'a Tutor.',
+        'an Academic Rep.',
+        'a UK Space Design Champ.'
     ],
 
     links: {
