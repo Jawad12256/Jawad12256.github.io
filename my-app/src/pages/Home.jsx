@@ -58,7 +58,9 @@ function Home() {
                         </p>
 
                         <h1 className="hero__headline">
-                            {profile.greetingPrefix}{' '}
+                            <span className="hero__headline-prefix">
+                                {profile.greetingPrefix}
+                            </span>
                             <KineticName
                                 name={profile.heroName}
                                 roles={profile.heroRoles}

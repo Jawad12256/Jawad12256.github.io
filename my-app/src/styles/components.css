@@ -525,13 +525,18 @@
     text-transform: uppercase;
 }
 
-/* Big, confident headline. The kinetic name sits on its own line below
-   the prefix at larger sizes. */
+/* Restore the pre-refactor headline size (--text-3xl). Prefix and the
+   kinetic slot each sit on their OWN line (like the mockup), so a long
+   role never wraps the prefix or changes the headline height. */
 .hero__headline {
     margin-bottom: var(--space-6);
 
-    font-size: clamp(2.5rem, 6vw, 4.5rem);
-    line-height: 1.08;
+    font-size: var(--text-3xl);
+    line-height: 1.12;
+}
+
+.hero__headline-prefix {
+    display: block;
 }
 
 .hero__description {
@@ -988,6 +993,10 @@ main > .section:first-child {
     .hero__inner {
         grid-template-columns: 1fr;
         gap: var(--space-8);
+    }
+
+    .hero__headline {
+        font-size: var(--text-2xl);
     }
 
     .hero__photo {
